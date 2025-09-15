@@ -1,0 +1,41 @@
+/* Ensure header is full width and consistent across pages */
+header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(45deg, #ff69b4, #ff1493);
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo text styling to match across pages */
+.logo-text, .page-title {
+    font-size: 40px; /* Same size for consistency */
+    font-weight: bold;
+    font-family: 'Merriweather', serif; /* Ensure the same font */
+    color: white;
+}
+
+/* Additional styling for About Page Title */
+.page-title {
+    text-align: center;
+    margin: 30px 0;
+}
+
+/* Adjust search bar width if needed */
+.search-bar {
+    max-width: 300px;
+}
+
+/* Navigation bar consistency */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}

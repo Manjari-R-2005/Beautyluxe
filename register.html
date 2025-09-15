@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* All your existing styles here - truncated for brevity */
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left"></div>
+    <div class="right">
+      <div class="form-header">Sign Up</div>
+      <div class="form-content">
+        <form id="registrationForm" method="POST" enctype="multipart/form-data">
+          <!-- Form fields (firstName, lastName, etc.) go here -->
+          <!-- Keep all existing input fields from your code above -->
+
+          <button type="submit" class="btn">Sign Up</button>
+          <p id="successMessage">Registration Successful!</p>
+          <div class="login-link">Already have an account? <a href="#">Login</a></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("registrationForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      let isValid = true;
+
+      function showError(id, message) {
+        const errorElement = document.getElementById(id);
+        errorElement.textContent = message;
+        errorElement.style.display = "block";
+        isValid = false;
+      }
+
+      function hideError(id) {
+        document.getElementById(id).style.display = "none";
+      }
+
+      // Validate fields (reuse your own validation from earlier)
+      // Truncated for brevity — use your full validation block
+
+      // If valid, submit using fetch (POST)
+      if (isValid) {
+        const formData = new FormData(document.getElementById("registrationForm"));
+        fetch("register.php", {
+          method: "POST",
+          body: formData
+        })
+        .then(response => {
+          if (response.ok) {
+            document.getElementById("successMessage").style.display = "block";
+            setTimeout(() => {
+              document.getElementById("registrationForm").reset();
+              document.getElementById("successMessage").style.display = "none";
+            }, 3000);
+          } else {
+            alert("Server error. Please try again.");
+          }
+        })
+        .catch(error => {
+          console.error("Error:", error);
+          alert("Network error.");
+        });
+      }
+    });
+  </script>
+</body>
+</html>

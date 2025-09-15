@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f8f8;
+            background: url(formpic.jpg!bw700) no-repeat center center/cover;
+        }
+
+        .container {
+            display: flex;
+            width: 80%;
+            height: 85vh;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .left {
+            flex: 1;
+            background: url(formpic1.jpg) no-repeat center center/cover;
+            position: relative;
+        }
+
+        .left::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(186, 20, 150, 0.6);
+        }
+
+        .right {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto; 
+            max-height: 85vh; 
+        }
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .form-header {
+            padding: 20px 50px;
+            font-size: 32px;
+            font-weight: 700;
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: white;
+        }
+
+       
+        .form-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px 50px 20px;
+        }
+        
+
+        .input-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 18px;
+            color: #333;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            background: #f8f8f8;
+        }
+
+        .name-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .name-group div {
+            flex: 1; 
+        }
+
+        .name-group input {
+            width: 100%;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .radio-group label {
+            font-size: 16px; 
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            background: linear-gradient(to right, #ff00cc, #ff66cc);
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(to right, #cc0099, #ff3399);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .login-link a {
+            color: #ff0099;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #successMessage {
+            display: none;
+            color: green;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+        .form-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .form-content::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="left"></div>
+
+        <div class="right">
+            <div class="form-header">
+                Sign Up
+            </div>
+            <div class="form-content">
+            <form id="registrationForm">
+                <div class="input-group name-group">
+                    <div>
+                        <label>First Name</label>
+                        <input type="text" id="firstName" placeholder="First Name">
+                        <span class="error" id="firstNameError">First Name is required.</span>
+                    </div>
+                    <div>
+                        <label>Last Name</label>
+                        <input type="text" id="lastName" placeholder="Last Name">
+                        <span class="error" id="lastNameError">Last Name is required.</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="dob">
+                    <span class="error" id="dobError">Date of Birth is required.</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="Male"> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                        <label><input type="radio" name="gender" value="Other"> Other</label>
+                    </div>
+                    <span class="error" id="genderError">Please select your gender.</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Address</label>
+                    <input type="text" id="address" placeholder="Enter your address">
+                    <span class="error" id="addressError">Address is required.</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="phone" placeholder="Enter your phone number">
+                    <span class="error" id="phoneError">Enter a valid 10-digit phone number.</span>
+                </div>
+
+                <div class="input-group">
+                    <label>State</label>
+                    <input type="text" id="state" placeholder="Enter your state">
+                    <span class="error" id="stateError">State is required.</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Zipcode</label>
+                    <input type="text" id="zipcode" placeholder="Enter your zipcode">
+                    <span class="error" id="zipcodeError">Enter a valid 5-digit zipcode.</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Country</label>
+                    <select id="country">
+                        <option value="">Select Country</option>
+                        <option value="India">India</option>
+                        <option value="SriLanka">SriLanka</option>
+                        <option value="France">France</option>
+                        <option value="USA">USA</option>
+                        <option value="Canada">Canada</option>
+                        <option value="UK">UK</option>
+                    </select>
+                    <span class="error" id="countryError">Please select a country.</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Email ID</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                    <span class="error" id="emailError">Enter a valid email address.</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                    <span class="error" id="passwordError">Password must be at least 6 characters.</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Re-enter your password">
+                    <span class="error" id="confirmPasswordError">Passwords do not match.</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Profile Picture</label>
+                    <input type="file" id="profilePic" accept="image/*">
+                    <span class="error" id="profilePicError">Please upload an image file.</span>
+                </div>
+
+                <button type="submit" class="btn">Sign Up</button>
+
+                <p id="successMessage">Registration Successful!</p>
+
+                <div class="login-link">
+                    Already have an account? <a href="login.html">Login</a>
+                </div>
+            </form>
+        </div> 
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("registrationForm").addEventListener("submit", function (event) {
+    let isValid = true;
+
+    function showError(id, message) {
+        const errorElement = document.getElementById(id);
+        errorElement.textContent = message;
+        errorElement.style.display = "block";
+        isValid = false;
+    }
+
+    function hideError(id) {
+        document.getElementById(id).style.display = "none";
+    }
+
+    
+    const firstName = document.getElementById("firstName");
+    if (firstName.value.trim() === "") {
+        showError("firstNameError", "First Name is required.");
+    } else {
+        hideError("firstNameError");
+    }
+
+    
+    const lastName = document.getElementById("lastName");
+    if (lastName.value.trim() === "") {
+        showError("lastNameError", "Last Name is required.");
+    } else {
+        hideError("lastNameError");
+    }
+
+    
+    const dob = document.getElementById("dob");
+    if (dob.value.trim() === "") {
+        showError("dobError", "Date of Birth is required.");
+    } else {
+        hideError("dobError");
+    }
+
+    
+    const gender = document.querySelector('input[name="gender"]:checked');
+    if (!gender) {
+        showError("genderError", "Please select your gender.");
+    } else {
+        hideError("genderError");
+    }
+
+    
+    const address = document.getElementById("address");
+    if (address.value.trim() === "") {
+        showError("addressError", "Address is required.");
+    } else {
+        hideError("addressError");
+    }
+
+   
+    const phone = document.getElementById("phone");
+    if (!/^\d{10}$/.test(phone.value.trim())) {
+        showError("phoneError", "Enter a valid 10-digit phone number.");
+    } else {
+        hideError("phoneError");
+    }
+
+    
+    const state = document.getElementById("state");
+    if (state.value.trim() === "") {
+        showError("stateError", "State is required.");
+    } else {
+        hideError("stateError");
+    }
+
+    
+    const zipcode = document.getElementById("zipcode");
+    if (!/^\d{6}$/.test(zipcode.value.trim())) {
+        showError("zipcodeError", "Enter a valid 6-digit zipcode.");
+    } else {
+        hideError("zipcodeError");
+    }
+
+    
+    const country = document.getElementById("country");
+    if (country.value.trim() === "") {
+        showError("countryError", "Please select a country.");
+    } else {
+        hideError("countryError");
+    }
+
+    
+    const email = document.getElementById("email");
+    if (!/\S+@\S+\.\S+/.test(email.value)) {
+        showError("emailError", "Enter a valid email address.");
+    } else {
+        hideError("emailError");
+    }
+
+    
+    const password = document.getElementById("password");
+    if (password.value.length < 6) {
+        showError("passwordError", "Password must be at least 6 characters.");
+    } else {
+        hideError("passwordError");
+    }
+
+    
+    const confirmPassword = document.getElementById("confirmPassword");
+    if (password.value !== confirmPassword.value) {
+        showError("confirmPasswordError", "Passwords do not match.");
+    } else {
+        hideError("confirmPasswordError");
+    }
+
+    
+    const profilePic = document.getElementById("profilePic");
+    if (profilePic.files.length === 0) {
+        showError("profilePicError", "Please upload an image file.");
+    } else {
+        const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
+        if (!allowedTypes.includes(profilePic.files[0].type)) {
+            showError("profilePicError", "Only JPG, JPEG, and PNG files are allowed.");
+        } else {
+            hideError("profilePicError");
+        }
+    }
+
+    
+    if (!isValid) {
+        event.preventDefault();
+    } else {
+        event.preventDefault();
+        document.getElementById("successMessage").style.display = "block";
+        
+        
+        setTimeout(() => {
+            document.getElementById("registrationForm").reset();
+            document.getElementById("successMessage").style.display = "none";
+        }, 3000);
+    }
+});
+
+    </script>
+
+</body>
+</html>

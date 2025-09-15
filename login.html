@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f8f8;
+            background: url(formpic.jpg!bw700) no-repeat center center/cover;
+        }
+
+        .container {
+            display: flex;
+            width: 80%;
+            height: 85vh;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .left {
+            flex: 1;
+            background: url(formpic1.jpg) no-repeat center center/cover;
+            position: relative;
+        }
+
+        .left::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(186, 20, 150, 0.6);
+        }
+
+        .right {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto; 
+            max-height: 85vh; 
+        }
+
+        .form-header {
+            padding: 20px 50px;
+            font-size: 32px;
+            font-weight: 700;
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: white;
+        }
+
+        .form-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px 50px 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 18px;
+            color: #333;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            background: #f8f8f8;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            background: linear-gradient(to right, #ff00cc, #ff66cc);
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(to right, #cc0099, #ff3399);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .register-link a {
+            color: #ff0099;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        #loginSuccess {
+            display: none;
+            color: green;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .form-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .form-content::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="left"></div>
+
+        <div class="right">
+            <div class="form-header">
+                Login
+            </div>
+            <div class="form-content">
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label>Email ID</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email">
+                        <span class="error" id="loginEmailError">Email is required.</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password">
+                        <span class="error" id="loginPasswordError">Password is required.</span>
+                    </div>
+
+                    <button type="submit" class="btn">Login</button>
+
+                    <p id="loginSuccess">Login Successful!</p>
+
+                    <div class="register-link">
+                        Don't have an account? <a href="new.html">Register</a>
+                    </div>
+                </form>
+            </div> 
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            let valid = true;
+
+            const email = document.getElementById("loginEmail");
+            const password = document.getElementById("loginPassword");
+
+            if (email.value.trim() === "") {
+                document.getElementById("loginEmailError").style.display = "block";
+                valid = false;
+            } else {
+                document.getElementById("loginEmailError").style.display = "none";
+            }
+
+            if (password.value.trim() === "") {
+                document.getElementById("loginPasswordError").style.display = "block";
+                valid = false;
+            } else {
+                document.getElementById("loginPasswordError").style.display = "none";
+            }
+
+            if (valid) {
+                document.getElementById("loginSuccess").style.display = "block";
+                setTimeout(() => {
+                    document.getElementById("loginForm").reset();
+                    document.getElementById("loginSuccess").style.display = "none";
+                }, 3000);
+            }
+        });
+    </script>
+
+</body>
+</html>
